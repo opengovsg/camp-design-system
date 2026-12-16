@@ -34,7 +34,7 @@ export const FormHelperText = ({
     [props.sx, styles.helperText],
   )
   return (
-    <ChakraFormHelperText {...props} sx={mergedStyles}>
+    <ChakraFormHelperText data-dd-privacy="allow" {...props} sx={mergedStyles}>
       {props.variant === 'success' && (
         <Icon aria-hidden as={BxsCheckCircle} sx={styles.icon} />
       )}

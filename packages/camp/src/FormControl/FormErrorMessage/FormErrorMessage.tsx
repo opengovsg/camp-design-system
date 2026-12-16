@@ -20,7 +20,7 @@ export const FormErrorMessage = ({
   ...props
 }: FormErrorMessageProps): JSX.Element => {
   return (
-    <ChakraFormErrorMessage alignItems="top" {...props}>
+    <ChakraFormErrorMessage alignItems="top" data-dd-privacy="allow" {...props}>
       <FormErrorIcon as={BxsErrorCircle} />
       {children}
     </ChakraFormErrorMessage>
