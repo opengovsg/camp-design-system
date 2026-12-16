@@ -169,6 +169,9 @@ export const Switch = forwardRef<SwitchProps, 'input'>(
 
     return (
       <chakra.label
+        // Datadog RUM: mask the on/off state, keep the label readable.
+        data-dd-privacy="mask"
+        data-dd-action-name={props.name}
         {...getRootProps()}
         className={cx('chakra-switch', props.className)}
         __css={containerStyles}
@@ -192,6 +195,7 @@ export const Switch = forwardRef<SwitchProps, 'input'>(
         {children && (
           <chakra.span
             className="chakra-switch__label"
+            data-dd-privacy="allow"
             {...getLabelProps()}
             __css={labelStyles}
           >
