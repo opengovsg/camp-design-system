@@ -411,6 +411,7 @@ export const Attachment: WithForwardRefType<boolean> = forwardRef<
         <Stack gap="1rem">
           {showDropzone ? (
             <Box
+              data-dd-action-name={name}
               {...processedRootProps}
               ref={mergedRefs}
               data-active={dataAttr(isDragActive)}

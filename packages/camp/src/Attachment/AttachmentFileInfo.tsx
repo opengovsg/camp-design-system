@@ -47,6 +47,9 @@ export const AttachmentFileInfo = forwardRef<AttachmentFileInfoProps, 'div'>(
 
     return (
       <Flex
+        // Datadog RUM: filenames and image previews are user data.
+        data-dd-privacy="mask"
+        data-dd-action-name="Attached file"
         aria-disabled={isDisabled}
         ref={ref}
         tabIndex={0}
@@ -78,6 +81,7 @@ export const AttachmentFileInfo = forwardRef<AttachmentFileInfoProps, 'div'>(
             variant="clear"
             colorScheme="critical"
             aria-label="Remove file"
+            data-dd-action-name="Remove file"
             icon={<BxTrash />}
             onClick={handleRemoveFile}
             isDisabled={isDisabled || isReadOnly}
