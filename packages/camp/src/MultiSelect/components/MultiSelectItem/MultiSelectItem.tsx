@@ -110,6 +110,7 @@ export const MultiSelectItem = ({
       ) : null}
       <TagLabel>{itemMeta.label}</TagLabel>
       <TagCloseButton
+        data-dd-action-name="Remove selected item"
         tabIndex={-1}
         aria-hidden
         isDisabled={isDisabled || isReadOnly}
