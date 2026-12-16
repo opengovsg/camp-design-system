@@ -12,7 +12,12 @@ export const PopoverCloseButton = ({
   ...props
 }: PopoverCloseButtonProps): JSX.Element => {
   return (
-    <ChakraPopoverCloseButton variant="clear" colorScheme="neutral" {...props}>
+    <ChakraPopoverCloseButton
+      variant="clear"
+      colorScheme="neutral"
+      data-dd-action-name="Close popover"
+      {...props}
+    >
       {children}
     </ChakraPopoverCloseButton>
   )

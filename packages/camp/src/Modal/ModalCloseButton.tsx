@@ -12,7 +12,12 @@ export const ModalCloseButton = ({
   ...props
 }: ModalCloseButtonProps): JSX.Element => {
   return (
-    <ChakraModalCloseButton variant="clear" colorScheme="neutral" {...props}>
+    <ChakraModalCloseButton
+      variant="clear"
+      colorScheme="neutral"
+      data-dd-action-name="Close modal"
+      {...props}
+    >
       {children}
     </ChakraModalCloseButton>
   )

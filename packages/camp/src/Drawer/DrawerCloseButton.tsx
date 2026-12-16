@@ -12,7 +12,12 @@ export const DrawerCloseButton = ({
   ...props
 }: DrawerCloseButtonProps): JSX.Element => {
   return (
-    <ChakraDrawerCloseButton variant="clear" colorScheme="neutral" {...props}>
+    <ChakraDrawerCloseButton
+      variant="clear"
+      colorScheme="neutral"
+      data-dd-action-name="Close drawer"
+      {...props}
+    >
       {children}
     </ChakraDrawerCloseButton>
   )
