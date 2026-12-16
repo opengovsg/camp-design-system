@@ -13,6 +13,7 @@ export const CalendarTodayButton = (): JSX.Element => {
       <Skeleton isLoaded={!isLoading}>
         <Button
           aria-label="Focus on today's date"
+          data-dd-action-name="Calendar today"
           colorScheme={colorScheme}
           variant="link"
           type="button"
