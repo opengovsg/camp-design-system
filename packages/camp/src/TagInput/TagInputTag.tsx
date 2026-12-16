@@ -81,6 +81,7 @@ export const TagInputTag = ({
     >
       <TagLabel title={label}>{label}</TagLabel>
       <TagCloseButton
+        data-dd-action-name="Remove tag"
         tabIndex={-1}
         isDisabled={isDisabled || isReadOnly}
         onClick={handleCloseButtonClick}
