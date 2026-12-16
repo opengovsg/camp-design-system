@@ -94,6 +94,25 @@ For convenience, you can add a postinstall script to your package.json, so you d
 }
 ```
 
+## Datadog RUM privacy defaults
+
+Components ship with [Datadog session replay privacy](https://docs.datadoghq.com/real_user_monitoring/session_replay/browser/privacy_options) and [action name](https://docs.datadoghq.com/real_user_monitoring/application_monitoring/browser/tracking_user_actions/) attributes, so replays mask user data but keep form copy readable, and clicks are named after the field rather than the text inside it. Apps without Datadog are unaffected; the attributes are inert.
+
+| Component                                                          | `data-dd-privacy`                                  | `data-dd-action-name`                                                   |
+| ------------------------------------------------------------------ | -------------------------------------------------- | ----------------------------------------------------------------------- |
+| `Input`, `Textarea`, `NumberInput`, `TagInput`, `PhoneNumberInput` | `mask`                                             | the `name` prop                                                         |
+| `SingleSelect`, `MultiSelect` (field and dropdown)                 | `mask`                                             | the `name` prop                                                         |
+| `DatePicker`, `DateRangePicker`, `Calendar`, `RangeCalendar`       | `mask`                                             | `Calendar` on the calendar; set one on your `FormControl` for the input |
+| `Checkbox`, `Radio`, `Switch`                                      | `mask` on the control, `allow` on the option label | the `name` prop                                                         |
+| `Attachment` file rows and errors                                  | `mask` (filenames are user data)                   | `Attached file`, `Rejected file`                                        |
+| `FormLabel`, `FormHelperText`, `FormErrorMessage`, `Toggle` label  | `allow`                                            | —                                                                       |
+| `RestrictedGovtMasthead`, `RestrictedFooter`, `Pagination`         | `allow`                                            | from their static text                                                  |
+| Clear, remove, close and calendar navigation buttons               | inherited                                          | fixed verb + noun, e.g. `Clear selection`                               |
+
+Override any default by passing the attribute yourself, e.g. `<FormLabel data-dd-privacy="mask">` for a label built from user data, or `<Input data-dd-action-name="patient.uin" />`. For an option label that shows user data, wrap it: `<Checkbox><span data-dd-privacy="mask">{person.name}</span></Checkbox>`. Never set `data-dd-action-name` from user data.
+
+The defaults stop at the component boundary. You still need to mask app-level surfaces that render user data (tables, cards, headers) and name your own buttons and links. The `tag-dd-privacy` skill in this repository (`.claude/skills/tag-dd-privacy/SKILL.md`) covers how.
+
 ## Common problems
 
 ````
