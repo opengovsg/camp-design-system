@@ -83,7 +83,12 @@ export const NumberInput = forwardRef<NumberInputProps, 'input'>(
       : undefined
 
     return (
-      <Box {...htmlProps} __css={styles.root}>
+      <Box
+        data-dd-privacy="mask"
+        data-dd-action-name={props.name}
+        {...htmlProps}
+        __css={styles.root}
+      >
         {/* Using base input wrapper instead of `Input` component as the Input 
         component strips out some props such as `aria-invalid`, resulting in
         incorrect styling */}

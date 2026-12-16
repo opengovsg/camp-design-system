@@ -47,6 +47,8 @@ export const Textarea = forwardRef<TextareaProps, 'textarea'>(
         minRows={minAutosizeRows}
         maxRows={maxAutosizeRows}
         sx={inputStyles}
+        data-dd-privacy="mask"
+        data-dd-action-name={props.name}
         {...inputProps}
       />
     )
