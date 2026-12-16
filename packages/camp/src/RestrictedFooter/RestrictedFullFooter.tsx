@@ -168,7 +168,13 @@ const RestrictedFullFooterContainer = ({
 }: RestrictedFooterContainerProps): JSX.Element => {
   const styles = useFooterStyles()
   return (
-    <Box as="footer" __css={styles.container} {...props}>
+    // Datadog RUM: footer copy and links are static app chrome.
+    <Box
+      as="footer"
+      __css={styles.container}
+      data-dd-privacy="allow"
+      {...props}
+    >
       {children}
     </Box>
   )
