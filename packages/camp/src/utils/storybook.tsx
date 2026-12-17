@@ -61,23 +61,23 @@ export const wrappedSelectLabelsDecorator: Decorator = (storyFn) => (
 
 /** Option labels long enough to wrap onto several lines in a narrow select. */
 export const WRAPPED_LABEL_SELECT_ITEMS = [
-  'Northern Region - Customer Support and Account Management (Billing, Refunds & Service Requests)',
-  'Southern Region - Customer Support and Account Management (Billing, Refunds & Service Requests)',
-  'Eastern Central Region - Customer Support and Account Management (Billing, Refunds & Service Requests)',
-  'Western Central Region - Customer Support and Account Management (Billing, Refunds & Service Requests)',
-  'Upper Central Region - Customer Support and Account Management (Billing, Refunds & Service Requests)',
-  'Northern Region - Sales',
-  'Northern Region - Marketing',
-  'Southern Region - Sales',
+  'Group A - This is an option label that is very very very long, with multiple words and strings',
+  'Group B - This is an option label that is very very very long, with multiple words and strings',
+  'Group C1 - This is an option label that is very very very long, with multiple words and strings',
+  'Group C2 - This is an option label that is very very very long, with multiple words and strings',
+  'Group C3 - This is an option label that is very very very long, with multiple words and strings',
+  'Group A - Short option',
+  'Group A - Another option',
+  'Group B - Short option',
 ]
 
 /** Queries into `WRAPPED_LABEL_SELECT_ITEMS` with their result counts. */
 export const WRAPPED_LABEL_SELECT_QUERIES = [
-  ['customer support', 5],
-  ['central region', 3],
-  ['northern region', 3],
-  ['southern region', 2],
-  ['northern region - cust', 1],
+  ['very very very long', 5],
+  ['group c', 3],
+  ['group a', 3],
+  ['group b', 2],
+  ['group a - this', 1],
 ] as const
 
 /** Case-insensitive substring filter, so story queries match exactly. */
