@@ -18,7 +18,10 @@ import {
   SelectContext,
   SharedSelectContextReturnProps,
 } from '~/SingleSelect'
-import { VIRTUAL_LIST_ITEM_HEIGHT } from '~/SingleSelect/constants'
+import {
+  VIRTUAL_LIST_ITEM_HEIGHT,
+  VIRTUAL_LIST_MAX_ROWS,
+} from '~/SingleSelect/constants'
 import { useItems } from '~/SingleSelect/hooks/useItems'
 import {
   defaultFilter,
@@ -291,12 +294,10 @@ export const MultiSelectProvider = ({
     isPrefilled,
   })
 
-  const virtualListHeight = useMemo(() => {
-    const itemHeight = fixedItemHeight ?? VIRTUAL_LIST_ITEM_HEIGHT[size]
-    // If the total height is less than the max height, just return the total height.
-    // Otherwise, return the max height.
-    return Math.min(filteredItems.length, 4) * itemHeight
-  }, [filteredItems.length, fixedItemHeight, size])
+  const itemHeight = fixedItemHeight ?? VIRTUAL_LIST_ITEM_HEIGHT[size]
+  const virtualListMaxHeight = VIRTUAL_LIST_MAX_ROWS * itemHeight
+  const virtualListHeight =
+    Math.min(filteredItems.length, VIRTUAL_LIST_MAX_ROWS) * itemHeight
 
   return (
     <SelectContext.Provider
@@ -333,6 +334,7 @@ export const MultiSelectProvider = ({
         resetInputValue,
         inputAria,
         virtualListHeight,
+        virtualListMaxHeight,
       }}
     >
       <MultiSelectContext.Provider
