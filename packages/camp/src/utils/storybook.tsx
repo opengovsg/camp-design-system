@@ -61,23 +61,23 @@ export const wrappedSelectLabelsDecorator: Decorator = (storyFn) => (
 
 /** Option labels long enough to wrap onto several lines in a narrow select. */
 export const WRAPPED_LABEL_SELECT_ITEMS = [
-  'Khoo Teck Puat Hospital - Otorhinolaryngology Head and Neck Surgery (Ear, Nose & Throat or ENT)',
-  'Tan Tock Seng Hospital - Otorhinolaryngology Head and Neck Surgery (Ear, Nose & Throat or ENT)',
-  'Changi General Hospital - Otorhinolaryngology Head and Neck Surgery (Ear, Nose & Throat or ENT)',
-  'Ng Teng Fong General Hospital - Otorhinolaryngology Head and Neck Surgery (Ear, Nose & Throat or ENT)',
-  'Sengkang General Hospital - Otorhinolaryngology Head and Neck Surgery (Ear, Nose & Throat or ENT)',
-  'Khoo Teck Puat Hospital - Cardiology',
-  'Khoo Teck Puat Hospital - Dermatology',
-  'Tan Tock Seng Hospital - Cardiology',
+  'Northern Region - Customer Support and Account Management (Billing, Refunds & Service Requests)',
+  'Southern Region - Customer Support and Account Management (Billing, Refunds & Service Requests)',
+  'Eastern Central Region - Customer Support and Account Management (Billing, Refunds & Service Requests)',
+  'Western Central Region - Customer Support and Account Management (Billing, Refunds & Service Requests)',
+  'Upper Central Region - Customer Support and Account Management (Billing, Refunds & Service Requests)',
+  'Northern Region - Sales',
+  'Northern Region - Marketing',
+  'Southern Region - Sales',
 ]
 
 /** Queries into `WRAPPED_LABEL_SELECT_ITEMS` with their result counts. */
 export const WRAPPED_LABEL_SELECT_QUERIES = [
-  ['otorhinolaryngology', 5],
-  ['general hospital', 3],
-  ['khoo teck puat', 3],
-  ['tan tock seng', 2],
-  ['khoo teck puat hospital - oto', 1],
+  ['customer support', 5],
+  ['central region', 3],
+  ['northern region', 3],
+  ['southern region', 2],
+  ['northern region - cust', 1],
 ] as const
 
 /** Case-insensitive substring filter, so story queries match exactly. */
