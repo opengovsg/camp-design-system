@@ -33,6 +33,11 @@ export const Input = forwardRef<InputProps, 'input'>((props, ref) => {
   const dataAttributes = {
     'data-success': dataAttr(props.isSuccess),
     'data-prefilled': dataAttr(props.isPrefilled),
+    // Datadog RUM: inputs hold user data, so mask them in session replay and
+    // name clicks after the field name rather than the typed value. Spread
+    // before props so callers can override.
+    'data-dd-privacy': 'mask',
+    'data-dd-action-name': props.name,
   }
 
   // Return normal input component if not success state.

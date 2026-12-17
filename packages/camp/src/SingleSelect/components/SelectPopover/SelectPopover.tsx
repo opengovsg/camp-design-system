@@ -16,7 +16,7 @@ import { SelectPopoverContext } from './SelectPopoverContext'
 export const SelectPopoverProvider = ({
   children,
 }: PropsWithChildren): JSX.Element => {
-  const { setIsFocused, isOpen } = useSelectContext()
+  const { setIsFocused, isOpen, name } = useSelectContext()
 
   const wrapperRef = useRef<HTMLDivElement | null>(null)
 
@@ -75,7 +75,15 @@ export const SelectPopoverProvider = ({
         floatingStyles,
       }}
     >
-      <Box ref={mergedReferenceRefs}>{children}</Box>
+      {/* Datadog RUM: the selected value(s) are user data; the menu is
+       * portalled, so it is tagged separately. */}
+      <Box
+        ref={mergedReferenceRefs}
+        data-dd-privacy="mask"
+        data-dd-action-name={name}
+      >
+        {children}
+      </Box>
     </SelectPopoverContext.Provider>
   )
 }

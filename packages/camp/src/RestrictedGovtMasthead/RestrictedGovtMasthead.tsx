@@ -129,7 +129,8 @@ export const RestrictedGovtMasthead = ({
   const ariaControlId = 'govt-masthead-expandable'
 
   return (
-    <Box>
+    // Datadog RUM: the masthead is fixed government copy.
+    <Box data-dd-privacy="allow">
       <RestrictedHeaderBar
         onToggle={onToggle}
         isMobile={isMobile}

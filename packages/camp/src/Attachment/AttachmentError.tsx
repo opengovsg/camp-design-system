@@ -34,6 +34,9 @@ export const AttachmentError = forwardRef<AttachmentErrorProps, 'div'>(
 
     return (
       <Flex
+        // Datadog RUM: the rejected filename is user data.
+        data-dd-privacy="mask"
+        data-dd-action-name="Rejected file"
         aria-disabled={isDisabled}
         ref={ref}
         tabIndex={0}
@@ -61,6 +64,7 @@ export const AttachmentError = forwardRef<AttachmentErrorProps, 'div'>(
             size="xs"
             variant="clear"
             aria-label="Dismiss error"
+            data-dd-action-name="Dismiss file error"
             onClick={() => handleDismiss(fileRejection)}
             isDisabled={isDisabled || isReadOnly}
           >

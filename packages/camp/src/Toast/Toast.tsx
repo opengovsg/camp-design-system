@@ -76,6 +76,7 @@ export const Toast = ({
         </Box>
         {isClosable && (
           <CloseButton
+            data-dd-action-name="Close toast"
             variant="clear"
             colorScheme="neutral"
             children={<BxX aria-hidden="true" />}

@@ -7,14 +7,24 @@ import { useSelectPopover } from './SelectPopover'
 import { VirtualOptions } from './VirtualOptions'
 
 export const SelectMenu = (): JSX.Element => {
-  const { getMenuProps, inputValue, isOpen, items, nothingFoundLabel, styles } =
-    useSelectContext()
+  const {
+    getMenuProps,
+    inputValue,
+    isOpen,
+    items,
+    nothingFoundLabel,
+    styles,
+    name,
+  } = useSelectContext()
 
   const { floatingRef, floatingStyles } = useSelectPopover()
 
   return (
     <Portal>
+      {/* Datadog RUM: options are often data-driven, so mask them too. */}
       <List
+        data-dd-privacy="mask"
+        data-dd-action-name={name}
         {...getMenuProps(
           { ref: floatingRef },
           // Suppressing ref error since this will be in a portal and will be conditionally rendered.

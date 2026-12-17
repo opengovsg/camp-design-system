@@ -96,7 +96,8 @@ export const PaginationFull: FC<PaginationProps> = ({
   }, [currentPage, isDisableNextPage, onPageChange])
 
   return (
-    <chakra.nav aria-label="Pagination">
+    // Datadog RUM: page numbers and steppers are static chrome.
+    <chakra.nav aria-label="Pagination" data-dd-privacy="allow">
       <chakra.ul
         display="flex"
         flexFlow="row nowrap"

@@ -210,6 +210,10 @@ export const Radio = forwardRef<RadioProps, 'input'>(
     return (
       <chakra.label
         className="chakra-radio"
+        // Datadog RUM: mask the selected state, but keep the option copy
+        // readable since it is usually a fixed list.
+        data-dd-privacy="mask"
+        data-dd-action-name={name}
         {...rootProps}
         // This is the adapted line of code which applies the internal label styles
         // to the whole container
@@ -225,6 +229,7 @@ export const Radio = forwardRef<RadioProps, 'input'>(
         {children && (
           <chakra.span
             className="chakra-radio__label"
+            data-dd-privacy="allow"
             {...labelProps}
             __css={labelStyles}
           >

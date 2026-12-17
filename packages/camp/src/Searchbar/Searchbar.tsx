@@ -146,6 +146,7 @@ export const Searchbar = forwardRef<SearchbarProps, 'input'>(
         ) : (
           <IconButton
             aria-label="Expand search"
+            data-dd-action-name="Expand search"
             icon={<BxSearch />}
             variant="clear"
             colorScheme="neutral"
@@ -167,6 +168,7 @@ export const Searchbar = forwardRef<SearchbarProps, 'input'>(
           <InputRightElement>
             <IconButton
               aria-label="Clear search"
+              data-dd-action-name="Clear search"
               icon={<BxX />}
               size={size}
               variant="clear"

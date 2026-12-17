@@ -104,7 +104,8 @@ const RestrictedCompactFooterContainer: FC<RestrictedFooterContainerProps> = ({
   const styles = useFooterStyles()
 
   return (
-    <Box __css={styles.container} {...props}>
+    // Datadog RUM: footer copy and links are static app chrome.
+    <Box __css={styles.container} data-dd-privacy="allow" {...props}>
       {children}
     </Box>
   )

@@ -65,7 +65,7 @@ export const Toggle = forwardRef<ToggleProps, 'input'>(
     return (
       <Flex sx={mergedContainerStyles}>
         {(label || description) && (
-          <Box>
+          <Box data-dd-privacy="allow">
             <FormLabel.Label sx={mergedLabelStyles}>{label}</FormLabel.Label>
             {description && (
               <FormLabel.Description sx={mergedDescriptionStyles}>

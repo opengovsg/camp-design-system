@@ -161,7 +161,14 @@ export const RangeCalendar = forwardRef<RangeCalendarProps, 'input'>(
       >
         <CalendarStylesProvider value={styles}>
           <CalendarAria />
-          <Stack spacing={0} divider={<StackDivider />} sx={styles.container}>
+          <Stack
+            spacing={0}
+            divider={<StackDivider />}
+            sx={styles.container}
+            // Datadog RUM: the selected dates and displayed month are user data.
+            data-dd-privacy="mask"
+            data-dd-action-name="Calendar"
+          >
             <CalendarPanel ref={initialFocusRef} />
             {showTodayButton && <CalendarTodayButton />}
           </Stack>

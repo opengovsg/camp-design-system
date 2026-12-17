@@ -95,6 +95,9 @@ const CountrySelect: FC<CountrySelectProps> = (props) => {
 
   return (
     <InputLeftAddon
+      // Datadog RUM: the selected country is user data.
+      data-dd-privacy="mask"
+      data-dd-action-name="Phone number country"
       aria-disabled={inputProps.disabled}
       title={COUNTRY_CODE_TO_NAME[country]}
       as="label"

@@ -182,6 +182,9 @@ export const TagInput = forwardRef<TagInputProps, 'input'>(
       <RovingTabIndexProvider>
         <TagInputProvider styles={styles}>
           <Box
+            // Datadog RUM: tags are user data.
+            data-dd-privacy="mask"
+            data-dd-action-name={props.name}
             sx={styles.container}
             onClick={handleFieldClick}
             aria-disabled={inputProps.disabled}

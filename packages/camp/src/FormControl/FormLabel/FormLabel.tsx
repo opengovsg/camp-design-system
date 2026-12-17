@@ -69,6 +69,10 @@ export const FormLabel = ({
       display="flex"
       flexDir="column"
       size={size}
+      // Datadog RUM: labels are static copy, so keep them readable in session
+      // replay even when the app default is mask. Pass `data-dd-privacy="mask"`
+      // if the label is built from user data.
+      data-dd-privacy="allow"
       {...labelProps}
     >
       <Box>

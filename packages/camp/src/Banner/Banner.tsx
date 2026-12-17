@@ -73,7 +73,12 @@ export const Banner = ({
     if (!isDismissable) return null
     if (closeButton !== undefined) return closeButton
     return (
-      <CloseButton children={<BxX />} onClick={onToggle} sx={styles.close} />
+      <CloseButton
+        children={<BxX />}
+        onClick={onToggle}
+        sx={styles.close}
+        data-dd-action-name="Close banner"
+      />
     )
   }, [closeButton, isDismissable, onToggle, styles.close])
 

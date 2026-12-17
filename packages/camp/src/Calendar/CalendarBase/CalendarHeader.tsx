@@ -153,6 +153,7 @@ export const CalendarHeader = memo(
               size={size}
               icon={<BxChevronLeft />}
               aria-label="Back one month"
+              data-dd-action-name="Calendar back one month"
               {...getBackProps({ calendars })}
             />
             <IconButton
@@ -161,6 +162,7 @@ export const CalendarHeader = memo(
               size={size}
               icon={<BxChevronRight />}
               aria-label="Forward one month"
+              data-dd-action-name="Calendar forward one month"
               {...getForwardProps({ calendars })}
             />
           </Flex>

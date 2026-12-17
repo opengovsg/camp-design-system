@@ -45,6 +45,7 @@ export const ComboboxClearButton = (): JSX.Element | null => {
         aria-invalid={isInvalid}
         isDisabled={isDisabled || isReadOnly}
         aria-label={clearButtonLabel}
+        data-dd-action-name="Clear selection"
         onClick={handleClearSelection}
         // Unmount the visually hidden announcement when navigated to this button
         onFocus={() => setAnnounceClearedInput(false)}

@@ -1,6 +1,7 @@
 import { ChangeEventHandler, FC, ReactNode, useRef } from 'react'
 import {
   Box,
+  chakra,
   Checkbox as ChakraCheckbox,
   CheckboxIcon,
   CheckboxProps as ChakraCheckboxProps,
@@ -34,9 +35,18 @@ export const Checkbox = forwardRef<CheckboxProps, 'input'>(
         isChecked={isChecked}
         colorScheme={colorScheme}
         ref={ref}
+        // Datadog RUM: mask the checked state, but keep the option copy
+        // readable since it is usually a fixed list. Wrap dynamic labels in
+        // `<span data-dd-privacy="mask">` to mask them.
+        data-dd-privacy="mask"
+        data-dd-action-name={props.name}
         {...props}
       >
-        {children}
+        {children && (
+          <chakra.span display="contents" data-dd-privacy="allow">
+            {children}
+          </chakra.span>
+        )}
       </ChakraCheckbox>
     )
   },

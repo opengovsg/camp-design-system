@@ -35,7 +35,8 @@ export const PaginationMinimal: FC<PaginationMobileProps> = ({
   }, [currentPage, isDisableNextPage, onPageChange])
 
   return (
-    <Box __css={styles.container}>
+    // Datadog RUM: page numbers and steppers are static chrome.
+    <Box __css={styles.container} data-dd-privacy="allow">
       <IconButton
         variant="unstyled"
         sx={styles.stepper}
