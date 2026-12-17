@@ -1,5 +1,11 @@
 ### Changelog
 
+## 1.36.1
+
+### Patch Changes
+
+- [#1133](https://github.com/opengovsg/camp-design-system/pull/1133) [`2b82cd9`](https://github.com/opengovsg/camp-design-system/commit/2b82cd9bb4765df6546e4763939d0c0a86729e81) Thanks [@zhengzheng-jason](https://github.com/zhengzheng-jason)! - Grow the SingleSelect and MultiSelect menu to fit options taller than one line, such as wrapped labels or descriptions, so they are no longer cut off. The menu keeps its four-row maximum height and scrolls beyond it.
+
 ## 1.36.0
 
 ### Minor Changes
