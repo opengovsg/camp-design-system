@@ -1,14 +1,22 @@
 import { useState } from 'react'
-import { FormControl, Stack, useControllableState } from '@chakra-ui/react'
+import { Box, FormControl, Stack, useControllableState } from '@chakra-ui/react'
 import { Meta, StoryFn } from '@storybook/react'
-import { expect, userEvent, within } from '@storybook/test'
+import { expect, userEvent, waitFor, within } from '@storybook/test'
 
 import { BxGitMerge, BxHeart } from '~/icons'
-import { fixedHeightDecorator } from '~/utils/storybook'
+import {
+  assertSelectMenuFitsRows,
+  fixedHeightDecorator,
+  substringSelectFilter,
+  WRAPPED_LABEL_SELECT_ITEMS,
+  WRAPPED_LABEL_SELECT_QUERIES,
+  wrappedSelectLabelsDecorator,
+} from '~/utils/storybook'
 
 import { FormLabel } from '..'
 
 import { itemToValue } from './utils/itemUtils'
+import { VIRTUAL_LIST_ITEM_HEIGHT, VIRTUAL_LIST_MAX_ROWS } from './constants'
 import { SingleSelect, SingleSelectProps } from './SingleSelect'
 import { ComboboxItem } from './types'
 
@@ -167,6 +175,36 @@ WithIconSelected.args = {
 
 export const WithFixedItemHeight = Template.bind({})
 WithFixedItemHeight.args = { ...WithIconSelected.args, fixedItemHeight: 68 }
+
+/**
+ * Labels that wrap onto several lines, as when a theme sets the option label
+ * to `whiteSpace: normal`. The menu grows to fit its rows up to the four-row
+ * cap, then scrolls.
+ */
+export const WithWrappedLabels = Template.bind({})
+WithWrappedLabels.decorators = [
+  (storyFn) => <Box maxW="20rem">{storyFn()}</Box>,
+  wrappedSelectLabelsDecorator,
+]
+WithWrappedLabels.args = {
+  size: 'sm',
+  items: WRAPPED_LABEL_SELECT_ITEMS,
+  filter: substringSelectFilter,
+}
+WithWrappedLabels.play = async ({ canvasElement }) => {
+  const input = within(canvasElement).getByRole('combobox')
+  for (const [query, count] of WRAPPED_LABEL_SELECT_QUERIES) {
+    await userEvent.clear(input)
+    await userEvent.type(input, query)
+    await waitFor(() =>
+      assertSelectMenuFitsRows(
+        canvasElement.ownerDocument,
+        count,
+        VIRTUAL_LIST_MAX_ROWS * VIRTUAL_LIST_ITEM_HEIGHT.sm,
+      ),
+    )
+  }
+}
 
 export const WithHalfFilledValue = Template.bind({})
 WithHalfFilledValue.args = {

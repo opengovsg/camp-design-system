@@ -1,8 +1,17 @@
-import { Box, BoxProps } from '@chakra-ui/react'
+import { PropsWithChildren, useMemo } from 'react'
+import {
+  Box,
+  BoxProps,
+  extendTheme,
+  ThemeProvider,
+  useTheme,
+} from '@chakra-ui/react'
 import { Args, Decorator } from '@storybook/react'
 import { format } from 'date-fns'
 import mockdate from 'mockdate'
 
+import type { ComboboxItem } from '~/SingleSelect/types'
+import { itemToLabelString } from '~/SingleSelect/utils/itemUtils'
 import { breakpoints } from '~/theme/foundations/breakpoints'
 
 /**
@@ -19,6 +28,101 @@ const breakpointToViewportWidth = (breakpoint: keyof typeof breakpoints) => {
 export const fixedHeightDecorator =
   (height: BoxProps['h']): Decorator =>
   (storyFn) => <Box h={height}>{storyFn()}</Box>
+
+const WRAPPED_OPTION_LABEL = {
+  '& p': { whiteSpace: 'normal', overflowX: 'visible', textOverflow: 'clip' },
+}
+
+const WrappedSelectLabels = ({ children }: PropsWithChildren) => {
+  const theme = useTheme()
+  const wrappedTheme = useMemo(
+    () =>
+      extendTheme(
+        {
+          components: {
+            SingleSelect: { baseStyle: { item: WRAPPED_OPTION_LABEL } },
+            MultiSelect: { baseStyle: { item: WRAPPED_OPTION_LABEL } },
+          },
+        },
+        theme,
+      ),
+    [theme],
+  )
+  return <ThemeProvider theme={wrappedTheme}>{children}</ThemeProvider>
+}
+
+/**
+ * Lets SingleSelect and MultiSelect option labels wrap instead of truncating,
+ * the way consumers override it in their theme.
+ */
+export const wrappedSelectLabelsDecorator: Decorator = (storyFn) => (
+  <WrappedSelectLabels>{storyFn()}</WrappedSelectLabels>
+)
+
+/** Option labels long enough to wrap onto several lines in a narrow select. */
+export const WRAPPED_LABEL_SELECT_ITEMS = [
+  'Group A - This is an option label that is very very very long, with multiple words and strings',
+  'Group B - This is an option label that is very very very long, with multiple words and strings',
+  'Group C1 - This is an option label that is very very very long, with multiple words and strings',
+  'Group C2 - This is an option label that is very very very long, with multiple words and strings',
+  'Group C3 - This is an option label that is very very very long, with multiple words and strings',
+  'Group A - Short option',
+  'Group A - Another option',
+  'Group B - Short option',
+]
+
+/** Queries into `WRAPPED_LABEL_SELECT_ITEMS` with their result counts. */
+export const WRAPPED_LABEL_SELECT_QUERIES = [
+  ['very very very long', 5],
+  ['group c', 3],
+  ['group a', 3],
+  ['group b', 2],
+  ['group a - this', 1],
+] as const
+
+/** Case-insensitive substring filter, so story queries match exactly. */
+export const substringSelectFilter = <Item extends ComboboxItem>(
+  items: Item[],
+  value: string,
+) =>
+  items.filter((item) =>
+    itemToLabelString(item).toLowerCase().includes(value.toLowerCase()),
+  )
+
+/**
+ * Throws unless the open SingleSelect or MultiSelect menu lists `count` rows
+ * and either shows each of them whole without scrolling, or is exactly
+ * `maxHeight` tall and scrolls.
+ */
+export const assertSelectMenuFitsRows = (
+  document: Document,
+  count: number,
+  maxHeight: number,
+) => {
+  const scroller = document.querySelector('[role="listbox"]')?.firstElementChild
+  if (!scroller) throw new Error('The menu must be open with options')
+  const rows = scroller.querySelectorAll('[role="option"]')
+  if (rows.length !== count)
+    throw new Error(`Expected ${count} options, found ${rows.length}`)
+  const { clientHeight, scrollHeight } = scroller
+  if (scrollHeight > maxHeight) {
+    if (clientHeight !== maxHeight)
+      throw new Error(
+        `Expected the menu at its ${maxHeight}px cap, got ${clientHeight}px`,
+      )
+    return
+  }
+  if (scrollHeight > clientHeight)
+    throw new Error(
+      `The menu clips its rows: ${clientHeight}px tall, ${scrollHeight}px of rows`,
+    )
+  const bounds = scroller.getBoundingClientRect()
+  rows.forEach((row) => {
+    const rect = row.getBoundingClientRect()
+    if (rect.top < bounds.top - 1 || rect.bottom > bounds.bottom + 1)
+      throw new Error(`Option "${row.textContent}" is cut off`)
+  })
+}
 
 /**
  * Viewports mapping viewport key to their width in (pixel) number.

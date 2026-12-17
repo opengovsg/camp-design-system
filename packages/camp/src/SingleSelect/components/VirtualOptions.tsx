@@ -10,8 +10,13 @@ export const VirtualOptions = ({
 }: {
   children: (item: ComboboxItem, index: number) => ReactNode
 }) => {
-  const { items, highlightedIndex, virtualListHeight, size } =
-    useSelectContext()
+  const {
+    items,
+    highlightedIndex,
+    virtualListHeight,
+    virtualListMaxHeight,
+    size,
+  } = useSelectContext()
   const ref = useRef<HTMLDivElement>(null)
   const estimate = VIRTUAL_LIST_ITEM_HEIGHT[size]
   const virtualizer = useVirtualizer({
@@ -27,9 +32,16 @@ export const VirtualOptions = ({
     if (highlightedIndex >= 0)
       virtualizer.scrollToIndex(highlightedIndex, { align: 'auto' })
   }, [highlightedIndex, virtualizer])
+  const totalSize = virtualizer.getTotalSize()
+  // Grow to fit rows taller than the fixed row height (wrapped labels,
+  // descriptions) up to the cap, but never below the fixed-row height.
+  const height = Math.min(
+    Math.max(totalSize, virtualListHeight),
+    virtualListMaxHeight,
+  )
   return (
-    <div ref={ref} style={{ height: virtualListHeight, overflow: 'auto' }}>
-      <div style={{ height: virtualizer.getTotalSize(), position: 'relative' }}>
+    <div ref={ref} style={{ height, overflow: 'auto' }}>
+      <div style={{ height: totalSize, position: 'relative' }}>
         {virtualizer.getVirtualItems().map((row) => (
           <div
             key={row.key}

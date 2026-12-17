@@ -15,7 +15,7 @@ import {
 import { useItems } from './hooks/useItems'
 import { defaultFilter } from './utils/defaultFilter'
 import { isItemDisabled, itemToValue } from './utils/itemUtils'
-import { VIRTUAL_LIST_ITEM_HEIGHT } from './constants'
+import { VIRTUAL_LIST_ITEM_HEIGHT, VIRTUAL_LIST_MAX_ROWS } from './constants'
 import { SelectContext, SharedSelectContextReturnProps } from './SelectContext'
 import { ComboboxItem } from './types'
 
@@ -310,12 +310,10 @@ export const SingleSelectProvider = ({
     colorScheme,
   })
 
-  const virtualListHeight = useMemo(() => {
-    const itemHeight = fixedItemHeight ?? VIRTUAL_LIST_ITEM_HEIGHT[size]
-    // If the total height is less than the max height, just return the total height.
-    // Otherwise, return the max height.
-    return Math.min(filteredItems.length, 4) * itemHeight
-  }, [filteredItems.length, fixedItemHeight, size])
+  const itemHeight = fixedItemHeight ?? VIRTUAL_LIST_ITEM_HEIGHT[size]
+  const virtualListMaxHeight = VIRTUAL_LIST_MAX_ROWS * itemHeight
+  const virtualListHeight =
+    Math.min(filteredItems.length, VIRTUAL_LIST_MAX_ROWS) * itemHeight
 
   return (
     <SelectContext.Provider
@@ -352,6 +350,7 @@ export const SingleSelectProvider = ({
         inputAria,
         inputRef,
         virtualListHeight,
+        virtualListMaxHeight,
       }}
     >
       {children}

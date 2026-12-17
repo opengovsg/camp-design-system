@@ -47,8 +47,13 @@ interface SelectContextReturn<Item extends ComboboxItem = ComboboxItem>
     label: string
   }
   resetInputValue: () => void
-  /** Height to assign to virtual list */
+  /** Height of the virtual list when every row is one fixed row tall. */
   virtualListHeight: number
+  /**
+   * Height the virtual list may grow to when its rows are taller than the
+   * fixed row height. Beyond this it scrolls.
+   */
+  virtualListMaxHeight: number
 }
 
 export const SelectContext = createContext<SelectContextReturn | undefined>(

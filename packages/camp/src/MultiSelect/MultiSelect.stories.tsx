@@ -1,13 +1,22 @@
 import { useState } from 'react'
-import { FormControl, Stack } from '@chakra-ui/react'
+import { Box, FormControl, Stack } from '@chakra-ui/react'
 import { Meta, StoryFn } from '@storybook/react'
 import { expect, userEvent, waitFor, within } from '@storybook/test'
 
 import { BxsCheckCircle } from '~/icons'
-import type { ComboboxItem } from '~/SingleSelect'
 import {
+  type ComboboxItem,
+  VIRTUAL_LIST_ITEM_HEIGHT,
+  VIRTUAL_LIST_MAX_ROWS,
+} from '~/SingleSelect'
+import {
+  assertSelectMenuFitsRows,
   fixedHeightDecorator,
   getMobileViewParameters,
+  substringSelectFilter,
+  WRAPPED_LABEL_SELECT_ITEMS,
+  WRAPPED_LABEL_SELECT_QUERIES,
+  wrappedSelectLabelsDecorator,
 } from '~/utils/storybook'
 
 import { FormLabel } from '..'
@@ -127,6 +136,36 @@ WithFixedItemHeight.args = {
       description: 'With description',
     },
   ],
+}
+
+/**
+ * Labels that wrap onto several lines, as when a theme sets the option label
+ * to `whiteSpace: normal`. The menu grows to fit its rows up to the four-row
+ * cap, then scrolls.
+ */
+export const WithWrappedLabels = Template.bind({})
+WithWrappedLabels.decorators = [
+  (storyFn) => <Box maxW="20rem">{storyFn()}</Box>,
+  wrappedSelectLabelsDecorator,
+]
+WithWrappedLabels.args = {
+  size: 'sm',
+  items: WRAPPED_LABEL_SELECT_ITEMS,
+  filter: substringSelectFilter,
+}
+WithWrappedLabels.play = async ({ canvasElement }) => {
+  const input = within(canvasElement).getByRole('combobox')
+  for (const [query, count] of WRAPPED_LABEL_SELECT_QUERIES) {
+    await userEvent.clear(input)
+    await userEvent.type(input, query)
+    await waitFor(() =>
+      assertSelectMenuFitsRows(
+        canvasElement.ownerDocument,
+        count,
+        VIRTUAL_LIST_MAX_ROWS * VIRTUAL_LIST_ITEM_HEIGHT.sm,
+      ),
+    )
+  }
 }
 
 export const WithIsStretchLayoutProp = Template.bind({})
