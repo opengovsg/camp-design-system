@@ -69,12 +69,16 @@ const Example = () => (
 
 ## Adding types for TypeScript
 
-Using [`@chakra-ui/cli`](https://www.npmjs.com/package/@chakra-ui/cli), you can also generate types for the design system to provide autocomplete for your TypeScript code.
+Using [`@opengovsg/chakra-cli`](https://www.npmjs.com/package/@opengovsg/chakra-cli), you can also generate types for the design system to provide autocomplete for your TypeScript code. It needs Node 22 or later.
+
+```bash
+npm install --save-dev @opengovsg/chakra-cli
+```
 
 If you are extending the theme (you used `extendTheme`):
 
 ```bash
-npx @chakra-ui/cli tokens <path/to/your/theme.(js|ts)>
+npx chakra-cli tokens <path/to/your/theme.(js|ts)>
 ```
 
 If generating for the base design system:
