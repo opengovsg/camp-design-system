@@ -15,3 +15,5 @@ minimumReleaseAgeExclude:
   - '@tanstack/virtual-core@3.19.5'
   - framer-motion@14.3.0
   - motion-dom@14.3.0
+  # First-party package, published the day it was adopted.
+  - '@opengovsg/chakra-cli@2.5.8'
