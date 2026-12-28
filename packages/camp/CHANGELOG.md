@@ -1,5 +1,11 @@
 ### Changelog
 
+## 1.36.2
+
+### Patch Changes
+
+- [#1137](https://github.com/opengovsg/camp-design-system/pull/1137) [`0b52527`](https://github.com/opengovsg/camp-design-system/commit/0b525278ca765ea62c36186537c5f38bc39583e0) Thanks [@LoneRifle](https://github.com/LoneRifle)! - docs: recommend `@opengovsg/chakra-cli` instead of `@chakra-ui/cli` for generating theme typings, and use it to build the library's own.
+
 ## 1.36.1
 
 ### Patch Changes
